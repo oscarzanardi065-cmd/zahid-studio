@@ -1,0 +1,62 @@
+# Arma el .dmg de Zahid Studio para Mac en una Mac de GitHub (gratis en repos públicos).
+# Va en el repo oscarzanardi065-cmd/zahid-studio como .github/workflows/mac-dmg.yml,
+# con el código en la carpeta mac/ (copiarlo con mac/ci/preparar-repo.ps1).
+#   - A mano: pestaña Actions > "Zahid Studio para Mac (.dmg)" > Run workflow  -> el .dmg queda en "Artifacts".
+#   - Con una etiqueta mac-v1.0 (git tag mac-v1.0 && git push origin mac-v1.0) además lo publica
+#     en Releases, que es el link "Descargar para Mac" (releases/latest).
+name: Zahid Studio para Mac (.dmg)
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['mac-v*']
+
+permissions:
+  contents: write
+
+jobs:
+  dmg:
+    runs-on: macos-14
+    defaults:
+      run:
+        working-directory: mac
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar Electron y el empaquetador
+        run: npm install --no-fund --no-audit
+
+      - name: Pruebas (claude falso, sin IA real)
+        run: npm test
+
+      - name: Armar la app y el .dmg
+        run: npm run empaquetar
+
+      - name: Revisar la app armada
+        run: |
+          APP="$(find dist -maxdepth 2 -name 'Zahid Studio.app' -type d | head -1)"
+          test -f "$APP/Contents/Resources/app/core/main.js"
+          test -f "$APP/Contents/Resources/app/shell/main.js"
+          test ! -d "$APP/Contents/Resources/app/test"
+          lipo -archs "$APP/Contents/MacOS/Zahid Studio"
+          codesign --verify --deep --strict "$APP"
+          ls -la dist/*.dmg
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZahidStudio-mac
+          path: mac/dist/*.dmg
+          if-no-files-found: error
+
+      - name: Publicar en Releases (solo con etiqueta mac-v*)
+        if: startsWith(github.ref, 'refs/tags/mac-v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DMG="$(ls dist/*.dmg | head -1)"
+          cp "$DMG" "dist/ZahidStudio-Mac.dmg"
+          gh release create "$GITHUB_REF_NAME" "dist/ZahidStudio-Mac.dmg" --title "Zahid Studio para Mac ${GITHUB_REF_NAME#mac-v}" --notes "Descarga ZahidStudio-Mac.dmg, ábrelo y arrastra Zahid Studio a Aplicaciones. Mira 'Cómo abrir Zahid Studio.txt' dentro del .dmg." --latest

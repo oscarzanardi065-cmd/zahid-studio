@@ -1,0 +1,28 @@
+CÓMO INSTALAR Y ABRIR ZAHID STUDIO EN TU MAC
+============================================
+
+1. Arrastra "Zahid Studio" a la carpeta "Aplicaciones" (está al lado en esta ventana).
+
+2. La primera vez la Mac la bloquea porque la app no está firmada por Apple.
+   Es normal. Para abrirla:
+
+   macOS 14 (Sonoma) o más viejo:
+     - Abre Aplicaciones, haz clic derecho (o Control + clic) en Zahid Studio.
+     - Elige "Abrir" y después otra vez "Abrir".
+
+   macOS 15 (Sequoia) o más nuevo:
+     - Abre Zahid Studio una vez (va a decir que no se puede abrir). Toca "Listo".
+     - Ve a  Ajustes del Sistema > Privacidad y seguridad.
+     - Baja hasta donde dice que "Zahid Studio" se bloqueó y toca "Abrir igualmente".
+     - Pon la clave de tu Mac si la pide.
+
+   Solo se hace una vez. Después se abre normal.
+
+3. La primera vez la app instala sola lo que necesita la IA (tarda unos minutos y baja
+   como 1 GB). Si aparece una ventana de Apple pidiendo instalar "herramientas de línea
+   de comandos", toca "Instalar".
+
+4. Al final te pide conectar tu cuenta de Claude (Pro o Max). Se abre la Terminal y el
+   navegador: inicia sesión y vuelve a la app.
+
+Se actualiza sola cada vez que la abres.

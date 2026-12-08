@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Zahid Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="topglow"></div>
+<div id="drag"></div>
+<aside id="side">
+  <div class="brand">
+    <div class="logo">Z</div>
+    <div><div class="b1">Zahid Studio</div><div class="b2">editor de videos con IA</div></div>
+  </div>
+  <button id="bSideNew" class="btn primary side-new"><i data-i="plus"></i><span>Nuevo video</span></button>
+  <div class="side-head">
+    <span class="lbl">MIS VIDEOS</span><span id="tProjCount" class="cnt"></span>
+    <button id="bSort" class="sortbtn" title="Ordenar"><i data-i="sort"></i><span id="tSort">Recientes</span></button>
+  </div>
+  <div id="pBuscar" class="search">
+    <i data-i="search"></i>
+    <input id="tBuscar" type="text" maxlength="60" placeholder="Buscar por nombre" spellcheck="false">
+    <button id="bBuscarX" class="x hidden" title="Borrar"><i data-i="x"></i></button>
+  </div>
+  <div id="projWrap">
+    <div id="tNoProj" class="noproj">Aquí van a aparecer los videos que edites.</div>
+    <div id="projList"></div>
+  </div>
+  <div id="bUpd" class="upd hidden">
+    <i id="tUpdIco" data-i="download"></i>
+    <div><div id="tUpdT" class="u1">Versión nueva</div><div id="tUpd" class="u2">Toca para actualizar</div></div>
+  </div>
+  <button id="bIG" class="ig" title="Instagram de Zahid"><span class="ig-in"><i data-i="ig"></i>@zahidangeless</span></button>
+</aside>
+
+<main id="main">
+  <!-- ======== INICIO ======== -->
+  <section id="vStart" class="view">
+    <div id="drop" class="drop">
+      <div class="drop-in">
+        <div class="truck-wrap"><div class="truck-glow"></div><img id="imgTruck" src="cybertruck.png" alt=""></div>
+        <h1>Arrastra tu video aquí</h1>
+        <p class="muted">La IA lo edita sola: subtítulos, música y efectos.</p>
+        <div id="pPedido" class="pedido">
+          <i data-i="edit"></i>
+          <textarea id="tPedido" rows="1" maxlength="600" placeholder="¿Algo especial? (opcional)" title="Ej: subtítulos amarillos, música tranquila, que dure 30 segundos"></textarea>
+        </div>
+        <p class="hint">Si no escribes nada, la IA decide todo sola.</p>
+        <button id="bElegir" class="btn primary big"><i data-i="film"></i><span>Elegir video</span></button>
+        <p id="tStartMsg" class="startmsg hidden"></p>
+      </div>
+    </div>
+    <button id="bUltimo" class="btn ghost ultimo hidden"><i data-i="play" class="acc"></i><span>Seguir con mi último video</span><span id="tUltimo" class="ult-name"></span></button>
+  </section>
+
+  <!-- ======== TRABAJANDO ======== -->
+  <section id="vBusy" class="view hidden">
+    <div id="tTitle" class="busy-title">Editando tu video</div>
+    <div class="pct"><span id="rPct">0</span><span class="pc">%</span></div>
+    <div id="road" class="road">
+      <div class="lane"><div class="dash"></div><div id="trail" class="trail"></div></div>
+      <img id="miniTruck" class="mini" src="cybertruck.png" alt="">
+    </div>
+    <div class="steprow">
+      <span id="pulse" class="pulse"></span><span id="tStep" class="step">Preparando tu video</span>
+      <span class="time"><i data-i="clock"></i><span id="tTime">0:00</span></span>
+    </div>
+    <div class="card stages-card">
+      <div class="cap">LO QUE ESTÁ HACIENDO LA IA</div>
+      <div id="stages"></div>
+      <div id="liveBox" class="live hidden"><div id="live"></div></div>
+    </div>
+  </section>
+
+  <!-- ======== LISTO: CHAT ======== -->
+  <section id="vDone" class="view hidden">
+    <div class="card done-card">
+      <div class="done-head">
+        <div class="okdot"><i data-i="check"></i></div>
+        <div class="done-txt"><div id="tDone" class="d1">Tu video está listo</div><div id="tDoneSub" class="d2"></div></div>
+      </div>
+      <div class="done-btns">
+        <button id="bVer" class="btn silver"><i data-i="play"></i><span>Ver video</span></button>
+        <button id="bCarpeta" class="btn ghost"><i data-i="folder"></i><span>Carpeta</span></button>
+        <button id="bNuevo" class="btn ghost"><i data-i="plus"></i><span>Nuevo video</span></button>
+      </div>
+    </div>
+    <div id="scroll" class="chat-scroll"><div id="chat"></div></div>
+    <div id="chips" class="chips"></div>
+    <div id="pCamb" class="camb">
+      <textarea id="tCamb" rows="1" placeholder="Escríbele a la IA qué quieres cambiar…"></textarea>
+      <button id="bAplicar" class="round" title="Enviar"><i data-i="send"></i></button>
+    </div>
+  </section>
+
+  <!-- ======== ERROR ======== -->
+  <section id="vErr" class="view hidden">
+    <div class="err-in">
+      <div class="erricon"><i id="tErrIcon" data-i="warn"></i></div>
+      <h2 id="tErrT">Algo no salió bien</h2>
+      <p id="tErr" class="errmsg"></p>
+      <button id="bRetry" class="btn primary wide"><i data-i="refresh"></i><span>Reintentar</span></button>
+      <button id="bLogin" class="btn primary wide hidden"><i data-i="user"></i><span>Conectar mi cuenta</span></button>
+      <button id="bSetup" class="btn primary wide hidden"><i data-i="download"></i><span>Instalar lo que falta</span></button>
+      <button id="bVolver" class="btn ghost wide">Elegir otro video</button>
+    </div>
+  </section>
+
+  <!-- ======== INSTALACION (primer arranque) ======== -->
+  <section id="vSetup" class="view hidden">
+    <div class="setup-in">
+      <div class="truck-wrap small"><div class="truck-glow"></div><img src="cybertruck.png" alt=""></div>
+      <h2 id="sTitle">Preparando Zahid Studio</h2>
+      <p id="sSub" class="muted">La primera vez hay que instalar algunas cosas para que la IA pueda editar. Es automático: solo espera.</p>
+      <div class="card setup-card"><div id="sSteps"></div><div id="sStatus" class="s-status hidden"></div></div>
+      <p id="sErr" class="startmsg hidden"></p>
+      <button id="bInstall" class="btn primary wide"><i data-i="download"></i><span>Instalar lo que falta</span></button>
+      <button id="bSLogin" class="btn primary wide hidden"><i data-i="user"></i><span>Conectar mi cuenta de Claude</span></button>
+      <p id="sLoginMsg" class="hint hidden"></p>
+      <button id="bLog" class="linkbtn hidden">Ver el registro de la instalación</button>
+      <details class="gk">
+        <summary>¿La Mac no dejaba abrir Zahid Studio?</summary>
+        <p>Es normal la primera vez: la app no está firmada por Apple. Para abrirla: en <b>Aplicaciones</b>, haz clic derecho (o Control + clic) en Zahid Studio → <b>Abrir</b> → <b>Abrir</b>. En macOS 15 o más nuevo: intenta abrirla una vez, ve a <b>Ajustes del Sistema → Privacidad y seguridad</b>, baja hasta «Zahid Studio se bloqueó» y toca <b>Abrir igualmente</b>. Solo hay que hacerlo una vez.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden">
+  <div class="mbox">
+    <div id="mT" class="m1"></div>
+    <div id="mM" class="m2"></div>
+    <input id="mIn" class="min hidden" maxlength="80" spellcheck="false">
+    <div class="mbtns"><button id="mNo" class="btn ghost sm">Cancelar</button><button id="mOk" class="btn primary sm">OK</button></div>
+  </div>
+</div>
+<div id="menu" class="menu hidden"></div>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
