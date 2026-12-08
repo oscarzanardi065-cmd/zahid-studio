@@ -1,9 +1,10 @@
 {
-    "version":  "2.1",
+    "version":  "2.3",
     "zip":  [
-                "https://raw.githubusercontent.com/oscarzanardi065-cmd/zahid-studio/main/paquetes/v2.1/ZahidStudio-app.zip",
+                "https://raw.githubusercontent.com/oscarzanardi065-cmd/zahid-studio/main/paquetes/v2.3/ZahidStudio-app.zip",
                 "https://drive.usercontent.google.com/download?id=1gia5JSkFGcSMTfxMQ1RKdv_9iKBgmvNc\u0026export=download\u0026confirm=t"
             ],
-    "sha256":  "83EA0B5A74F9761162E6AD5EC9A3BFCFC4B331750B8DF8FEC9592793E1C17F8A",
-    "notas":  ""
+    "sha256":  "8E4B301A9BA4D185716FC03693C2EB044EB70847CD6ACAF7E52B329D0D0CF350",
+    "notas":  "La app ahora está en español e inglés (botón ES | EN arriba) y puedes cancelar una edición a la mitad. Tú eliges cuándo empezar, menú de videos más lindo con Duplicar, efectos nuevos, ícono nuevo, todas las redes de Zahid y varios arreglos.",
+    "notas_en":  "The app now comes in English and Spanish (ES | EN button at the top) and you can cancel an edit halfway. You choose when to start, a nicer video menu with Duplicate, new effects, a new icon, all of Zahid\u0027s socials and several fixes."
 }
