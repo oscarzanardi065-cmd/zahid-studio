@@ -16,7 +16,8 @@ permissions:
 
 jobs:
   dmg:
-    runs-on: macos-latest
+    # Mac Intel: las de chip Apple de GitHub suelen estar sin cupo. El .dmg igual sirve para las dos.
+    runs-on: macos-15-intel
     defaults:
       run:
         working-directory: mac
